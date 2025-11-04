@@ -11,6 +11,7 @@ import Services from "./home_page/services.jsx";
 import Details from "./pages/details.jsx";
 import DeveloperDashboardPage from "./pages/DeveloperDashboard.jsx";
 import Marketplace from "./pages/Marketplace.jsx";
+import Deals from "./pages/Deals.jsx";
 import "./index.css";
 import { myStore } from "./redux/index.js";
 import { Provider } from "react-redux";
@@ -37,6 +38,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             element={<ProtectedRoute><DeveloperDashboardPage /></ProtectedRoute>}
           />
           <Route path="/marketplace" element={<ProtectedRoute><Marketplace /></ProtectedRoute>} />
+          <Route path="/deals" element={<ProtectedRoute><Deals /></ProtectedRoute>} />
           <Route path="/sellerProfile" element={<ProtectedRoute><SellerProfilePage2 /></ProtectedRoute>} />
           <Route path="/login" element={<Login />} />
         </Routes>

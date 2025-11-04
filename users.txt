@@ -1,0 +1,6 @@
+Buyer 1:     buyer1@test.com     / 123456
+Buyer 2:     buyer2@test.com     / 123456
+Seller 1:    seller1@test.com    / 123456
+Seller 2:    seller2@test.com    / 123456
+Developer 1: developer1@test.com / 123456
+Developer 2: developer2@test.com / 123456

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaHome,
@@ -13,9 +14,35 @@ import RentedProperties from "../components/RentedProperties";
 import AIInsights from "../components/AIInsights";
 import TransactionsTable from "../components/TransactionsTable";
 import AIAssistantChat from "../components/AIAssistantChat";
+import { getUserDeals } from "../../redux/slices/dealSlice";
+import { getUserContracts } from "../../redux/slices/contractSlice";
+import { getUserPayments } from "../../redux/slices/paymentSlice";
+import { getSellerProperties } from "../../redux/slices/propertySlice";
 
 const ProfilePage = () => {
+  const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState("overview");
+  
+  // Get user from Redux
+  const { user } = useSelector((state) => state.authReducer);
+  const { deals, loading: dealsLoading } = useSelector((state) => state.dealsReducer);
+  const { contracts, loading: contractsLoading } = useSelector((state) => state.contractsReducer);
+  const { payments, loading: paymentsLoading } = useSelector((state) => state.paymentsReducer);
+  const { sellerProperties, loading: propertiesLoading } = useSelector((state) => state.propertiesReducer);
+
+  // Fetch user data on mount
+  useEffect(() => {
+    if (user?._id) {
+      dispatch(getUserDeals(user._id));
+      dispatch(getUserContracts(user._id));
+      dispatch(getUserPayments());
+      
+      // If user is seller or developer, fetch their properties
+      if (user.role === "seller" || user.role === "real_estate_developer") {
+        dispatch(getSellerProperties());
+      }
+    }
+  }, [dispatch, user]);
 
   const tabs = [
     { id: "overview", label: "Overview", icon: FaHome },
@@ -69,7 +96,7 @@ const ProfilePage = () => {
   return (
     <div className="min-h-screen bg-light-gray">
       {/* Hero Section */}
-      <NewProfileHero />
+      <NewProfileHero user={user} />
 
       {/* Sticky Navigation Tabs */}
       <div className="sticky top-0 z-40 bg-white border-b border-border-light shadow-sm">
